@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusAI — Intelligence Artificielle</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --bg:#0b0b12;--surface:#13131e;--surface2:#1c1c2e;
+    --accent:#8b5cf6;--accent2:#6366f1;--glow:rgba(139,92,246,0.3);
+    --border:rgba(139,92,246,0.18);
+    --text:#f0eeff;--muted:#8a8aaa;--radius:16px
+  }
+  body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+  header{display:flex;align-items:center;justify-content:space-between;padding:16px 28px;background:var(--surface);border-bottom:1px solid var(--border);flex-shrink:0}
+  .logo{display:flex;align-items:center;gap:12px}
+  .logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px var(--glow)}
+  .logo-text{font-size:20px;font-weight:700}
+  .logo-text em{color:var(--accent);font-style:normal}
+  .badge{display:flex;align-items:center;gap:8px;background:rgba(139,92,246,0.1);border:1px solid var(--border);border-radius:20px;padding:6px 14px;font-size:13px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:blink 2s infinite}
+  @keyframes blink{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,0.4)}50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
+  .chat{flex:1;overflow-y:auto;padding:32px 20px;display:flex;flex-direction:column;gap:20px;scroll-behavior:smooth}
+  .chat::-webkit-scrollbar{width:4px}
+  .chat::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+  .welcome{text-align:center;padding:50px 20px 20px;margin:0 auto;max-width:600px}
+  .orb{width:76px;height:76px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 22px;box-shadow:0 0 40px var(--glow);animation:fl 3s ease-in-out infinite}
+  @keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .welcome h1{font-size:30px;font-weight:800;margin-bottom:12px}
+  .welcome h1 span{background:linear-gradient(135deg,var(--accent),#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .welcome p{color:var(--muted);font-size:15px;line-height:1.7;margin-bottom:28px}
+  .quick{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .qbtn{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px 18px;border-radius:20px;font-size:14px;cursor:pointer;transition:all .2s}
+  .qbtn:hover{background:rgba(139,92,246,0.15);border-color:var(--accent);transform:translateY(-2px)}
+  .msg{display:flex;gap:12px;max-width:820px;margin:0 auto;width:100%;animation:mi .3s ease-out}
+  @keyframes mi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+  .msg.user{flex-direction:row-reverse}
+  .av{width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px}
+  .av.ai{background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 0 12px var(--glow)}
+  .av.usr{background:var(--surface2);border:1px solid var(--border)}
+  .bub{padding:13px 17px;border-radius:var(--radius);font-size:15px;line-height:1.65;max-width:calc(100% - 50px);word-break:break-word}
+  .msg.user .bub{background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:var(--radius) var(--radius) 4px var(--radius);color:#fff}
+  .msg.ai .bub{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius) var(--radius) var(--radius) 4px}
+  .dots{display:flex;gap:5px;align-items:center;padding:5px 0}
+  .dots span{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:dt 1.2s infinite}
+  .dots span:nth-child(2){animation-delay:.2s}
+  .dots span:nth-child(3){animation-delay:.4s}
+  @keyframes dt{0%,80%,100%{opacity:.3;transform:scale(.8)}40%{opacity:1;transform:scale(1.1)}}
+  .imgprev{display:flex;align-items:center;gap:10px;background:rgba(139,92,246,0.1);border:1px solid var(--border);border-radius:11px;padding:9px 13px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+  .imgprev img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+  .bar{padding:14px 20px 18px;background:var(--surface);border-top:1px solid var(--border);flex-shrink:0}
+  .wrap{max-width:820px;margin:0 auto;background:var(--surface2);border:1.5px solid var(--border);border-radius:20px;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s;overflow:hidden}
+  .wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 4px rgba(139,92,246,0.1)}
+  #strip{display:none;padding:10px 16px 0;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+  #strip.on{display:flex}
+  #strip img{width:56px;height:56px;object-fit:cover;border-radius:9px;border:2px solid var(--accent)}
+  .rx{background:rgba(239,68,68,0.2);border:none;color:#f87171;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .rx:hover{background:rgba(239,68,68,0.4)}
+  .row{display:flex;align-items:flex-end;padding:10px 10px 10px 16px;gap:10px}
+  #inp{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-size:15px;resize:none;max-height:140px;line-height:1.5;font-family:inherit}
+  #inp::placeholder{color:var(--muted)}
+  .ib{width:40px;height:40px;border-radius:12px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;flex-shrink:0}
+  .ia{background:transparent;color:var(--muted)}
+  .ia:hover{color:var(--accent);background:rgba(139,92,246,0.1)}
+  .is{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 4px 14px var(--glow)}
+  .is:hover{transform:scale(1.05)}
+  .is:disabled{opacity:.4;cursor:not-allowed;transform:none}
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin-top:10px;opacity:.7}
+  @media(max-width:600px){header{padding:12px 16px}.welcome h1{font-size:22px}.chat{padding:20px 12px}.bar{padding:10px 12px 14px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">✦</div>
+    <div class="logo-text">Nexus<em>AI</em></div>
+  </div>
+  <div class="badge">
+    <div class="dot"></div>
+    En ligne · Vision activée
+  </div>
+</header>
+
+<div class="chat" id="chat">
+  <div class="welcome" id="ws">
+    <div class="orb">✦</div>
+    <h1>Bonjour, je suis <span>NexusAI</span></h1>
+    <p>Posez-moi n'importe quelle question ou envoyez-moi une image.<br>Je comprends, j'analyse et je vous réponds.</p>
+    <div class="quick">
+      <button class="qbtn" onclick="qa('Explique-moi l\'intelligence artificielle simplement')">🧠 C'est quoi l'IA ?</button>
+      <button class="qbtn" onclick="qa('Donne-moi 5 conseils pour être plus productif')">⚡ Productivité</button>
+      <button class="qbtn" onclick="qa('Écris-moi un poème sur le Maroc')">✍️ Poème</button>
+      <button class="qbtn" onclick="qa('Comment apprendre une nouvelle langue rapidement ?')">🌍 Apprendre</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fi" accept="image/*" style="display:none">
+
+<div class="bar">
+  <div class="wrap">
+    <div id="strip">
+      <img id="pt" src="" alt="preview">
+      <button class="rx" onclick="ri()">✕</button>
+      <span>Image prête à envoyer</span>
+    </div>
+    <div class="row">
+      <textarea id="inp" rows="1" placeholder="Posez votre question ou joignez une image…"></textarea>
+      <button class="ib ia" onclick="document.getElementById('fi').click()" title="Joindre une image">📎</button>
+      <button class="ib is" id="sb" onclick="send()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" y1="2" x2="11" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p class="hint">NexusAI analyse le texte et les images · Shift+Entrée pour nouvelle ligne</p>
+</div>
+
+<script>
+  // ⚙️ CONFIGURATION — Changez cette URL selon votre hébergement
+  const API_URL = "http://localhost:3000/api/chat";
+  // Exemples :
+  // const API_URL = "https://nexusai.railway.app/api/chat";
+  // const API_URL = "https://votre-domaine.com/api/chat";
+
+  const chat=document.getElementById('chat'),inp=document.getElementById('inp'),sb=document.getElementById('sb'),fi=document.getElementById('fi'),strip=document.getElementById('strip'),pt=document.getElementById('pt');
+  let ib64=null,ity=null,hist=[];
+
+  inp.addEventListener('input',()=>{inp.style.height='auto';inp.style.height=Math.min(inp.scrollHeight,140)+'px'});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});
+
+  fi.addEventListener('change',()=>{
+    const f=fi.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=e=>{const res=e.target.result;ib64=res.split(',')[1];ity=f.type||'image/jpeg';pt.src=res;strip.classList.add('on')};
+    r.readAsDataURL(f);fi.value='';
+  });
+
+  function ri(){ib64=null;ity=null;pt.src='';strip.classList.remove('on')}
+  function qa(t){inp.value=t;send()}
+
+  function addMsg(role,txt,img){
+    const ws=document.getElementById('ws');if(ws)ws.remove();
+    const w=document.createElement('div');w.className='msg '+role;
+    const av=document.createElement('div');av.className='av '+(role==='user'?'usr':'ai');av.textContent=role==='user'?'👤':'✦';
+    const b=document.createElement('div');b.className='bub';
+    if(img){const d=document.createElement('div');d.className='imgprev';const i=document.createElement('img');i.src=img;d.appendChild(i);const s=document.createElement('span');s.textContent='📷 Image jointe';d.appendChild(s);b.appendChild(d)}
+    if(txt){const p=document.createElement('div');p.innerHTML=txt.replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code style="background:rgba(139,92,246,0.15);padding:2px 6px;border-radius:4px;font-size:13px">$1</code>').replace(/\n/g,'<br>');b.appendChild(p)}
+    w.appendChild(av);w.appendChild(b);chat.appendChild(w);chat.scrollTop=chat.scrollHeight;
+  }
+
+  function addThink(){
+    const ws=document.getElementById('ws');if(ws)ws.remove();
+    const w=document.createElement('div');w.className='msg ai';w.id='tk';
+    const av=document.createElement('div');av.className='av ai';av.textContent='✦';
+    const b=document.createElement('div');b.className='bub';b.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
+    w.appendChild(av);w.appendChild(b);chat.appendChild(w);chat.scrollTop=chat.scrollHeight;
+  }
+
+  async function send(){
+    const txt=inp.value.trim();
+    if(!txt&&!ib64)return;
+    const imgUrl=ib64?`data:${ity};base64,${ib64}`:null;
+    addMsg('user',txt,imgUrl);
+    const parts=[];
+    if(ib64)parts.push({type:'image',source:{type:'base64',media_type:ity,data:ib64}});
+    if(txt)parts.push({type:'text',text:txt});
+    hist.push({role:'user',content:parts.length===1&&parts[0].type==='text'?txt:parts});
+    inp.value='';inp.style.height='auto';ri();sb.disabled=true;addThink();
+    try{
+      const res=await fetch(API_URL,{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:hist})
+      });
+      const d=await res.json();
+      if(d.error)throw new Error(d.error);
+      const ai=d.content.filter(b=>b.type==='text').map(b=>b.text).join('\n');
+      hist.push({role:'assistant',content:ai});
+      const tk=document.getElementById('tk');if(tk)tk.remove();
+      addMsg('ai',ai);
+    }catch(e){
+      const tk=document.getElementById('tk');if(tk)tk.remove();
+      addMsg('ai','⚠️ Erreur : '+e.message);hist.pop();
+    }
+    sb.disabled=false;inp.focus();
+  }
+</script>
+</body>
+</html>
